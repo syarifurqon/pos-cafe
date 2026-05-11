@@ -1,0 +1,208 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    --color-brand:        #d97706;
+    --color-brand-dark:   #b45309;
+    --color-brand-light:  #fbbf24;
+    --color-surface:      #1c1612;
+    --color-surface-2:    #251e18;
+    --color-surface-3:    #2f271f;
+    --color-border:       rgba(217,119,6,0.18);
+    --color-text:         #f5f0eb;
+    --color-muted:        #9d8e80;
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar       { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: #1c1612; }
+::-webkit-scrollbar-thumb { background: #57534e; border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: #d97706; }
+
+/* ===== GLOBAL ===== */
+body { background-color: #120e0b; color: #f5f0eb; }
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+@keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(217,119,6,0.4); }
+    50%       { box-shadow: 0 0 0 8px rgba(217,119,6,0); }
+}
+.animate-fadeInUp { animation: fadeInUp 0.4s ease both; }
+.animate-fadeIn   { animation: fadeIn 0.3s ease both; }
+.animate-pulse-glow { animation: pulse-glow 2s infinite; }
+
+/* ===== CARD ===== */
+.card {
+    background: #1c1612;
+    border: 1px solid rgba(217,119,6,0.18);
+    border-radius: 1rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+.card:hover { border-color: rgba(217,119,6,0.38); }
+
+/* ===== PRODUCT CARD ===== */
+.product-card {
+    animation: fadeInUp 0.35s ease both;
+    cursor: pointer;
+    background: #1c1612;
+    border: 1px solid rgba(217,119,6,0.15);
+    border-radius: 1rem;
+    transition: all 0.25s;
+    overflow: hidden;
+}
+.product-card:hover {
+    border-color: #d97706;
+    box-shadow: 0 0 20px rgba(217,119,6,0.2);
+    transform: translateY(-3px);
+}
+.product-card.in-cart {
+    border-color: #d97706;
+    box-shadow: 0 0 0 2px rgba(217,119,6,0.3);
+}
+
+/* ===== BUTTON ===== */
+.btn-primary {
+    background: linear-gradient(135deg, #d97706, #b45309);
+    color: #fff;
+    border-radius: 0.625rem;
+    font-weight: 600;
+    padding: 0.6rem 1.4rem;
+    transition: all 0.2s;
+    border: none;
+    cursor: pointer;
+}
+.btn-primary:hover {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    box-shadow: 0 4px 15px rgba(217,119,6,0.4);
+    transform: translateY(-1px);
+}
+.btn-primary:active { transform: translateY(0); }
+
+.btn-danger {
+    background: rgba(239,68,68,0.15);
+    color: #f87171;
+    border: 1px solid rgba(239,68,68,0.3);
+    border-radius: 0.5rem;
+    padding: 0.4rem 0.8rem;
+    font-size: 0.8rem;
+    transition: all 0.2s;
+    cursor: pointer;
+}
+.btn-danger:hover { background: rgba(239,68,68,0.25); border-color: #f87171; }
+
+.btn-ghost {
+    background: transparent;
+    color: #9d8e80;
+    border: 1px solid rgba(217,119,6,0.2);
+    border-radius: 0.5rem;
+    padding: 0.4rem 0.9rem;
+    transition: all 0.2s;
+    cursor: pointer;
+}
+.btn-ghost:hover { color: #fbbf24; border-color: #d97706; background: rgba(217,119,6,0.08); }
+
+/* ===== FORM INPUT ===== */
+.form-input {
+    background: #2f271f;
+    border: 1px solid rgba(217,119,6,0.2);
+    border-radius: 0.625rem;
+    color: #f5f0eb;
+    padding: 0.6rem 1rem;
+    width: 100%;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+}
+.form-input:focus {
+    border-color: #d97706;
+    box-shadow: 0 0 0 3px rgba(217,119,6,0.15);
+}
+.form-input::placeholder { color: #6b5e52; }
+.form-label { font-size: 0.85rem; font-weight: 500; color: #9d8e80; margin-bottom: 0.35rem; display: block; }
+
+/* ===== SIDEBAR NAV ===== */
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.65rem 1rem;
+    border-radius: 0.625rem;
+    color: #9d8e80;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.2s;
+    text-decoration: none;
+}
+.nav-link:hover { color: #fbbf24; background: rgba(217,119,6,0.1); }
+.nav-link.active { color: #fbbf24; background: rgba(217,119,6,0.15); border-left: 3px solid #d97706; }
+
+/* ===== BADGE ===== */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.6rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+.badge-amber { background: rgba(217,119,6,0.15); color: #fbbf24; }
+.badge-green { background: rgba(34,197,94,0.15); color: #4ade80; }
+.badge-red   { background: rgba(239,68,68,0.15); color: #f87171; }
+
+/* ===== STAT CARD ===== */
+.stat-card {
+    background: #1c1612;
+    border: 1px solid rgba(217,119,6,0.15);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+}
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(217,119,6,0.12), transparent);
+    transform: translate(20px, -20px);
+}
+.stat-card:hover { border-color: rgba(217,119,6,0.35); box-shadow: 0 8px 24px rgba(0,0,0,0.3); }
+
+/* ===== TABLE ===== */
+.table-row { transition: background 0.15s; }
+.table-row:hover { background: rgba(217,119,6,0.05); }
+
+/* ===== PAGINATION ===== */
+nav[role="navigation"] span[aria-current="page"] span,
+nav[role="navigation"] button[aria-current="page"] {
+    background: linear-gradient(135deg, #d97706, #b45309) !important;
+    color: #fff !important;
+    border-color: transparent !important;
+    border-radius: 0.5rem;
+}
+nav[role="navigation"] a,
+nav[role="navigation"] button {
+    color: #9d8e80 !important;
+    background: transparent !important;
+    border-color: rgba(217,119,6,0.2) !important;
+    border-radius: 0.5rem;
+    transition: all 0.2s;
+}
+nav[role="navigation"] a:hover {
+    color: #fbbf24 !important;
+    background: rgba(217,119,6,0.1) !important;
+}
